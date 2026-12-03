@@ -201,7 +201,8 @@ JNIEXPORT jlong JNICALL Java_org_schema_game_server_controller_world_factory_pla
 
 	float* data = static_cast<float*>(jEnv->GetPrimitiveArrayCritical(arraySet, nullptr));
 
-	float* dataCopy = new float[size];
+	//Padded: the SIMD tail of a fill loads a whole vector past the last z sample.
+	float* dataCopy = new float[size + 16]();
 	memcpy(dataCopy, data, size * sizeof(float));
 
 	jEnv->ReleasePrimitiveArrayCritical(arraySet, data, JNI_ABORT);
